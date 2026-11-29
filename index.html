@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RBAC Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Role-Based Access Control</h1>
+    <p>Sign in to open the dashboard for your role.</p>
+
+    <form id="login-form">
+      <label>
+        Username
+        <input id="username" name="username" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="message" class="message" role="status"></p>
+
+    <section>
+      <h2>Accounts</h2>
+      <ul>
+        <li>admin / admin123 — Admin dashboard</li>
+        <li>staff / staff123 — Staff dashboard</li>
+        <li>student / student123 — Student dashboard</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const savedSession = getSession();
+    if (savedSession) {
+      redirectToDashboard(savedSession.role, false);
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const session = login(username, password);
+      const message = document.getElementById("message");
+
+      if (session) {
+        redirectToDashboard(session.role, false);
+      } else {
+        message.textContent = "Invalid username or password.";
+      }
+    });
+  </script>
+</body>
+</html>

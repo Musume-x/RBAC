@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="dashboard">
+    <div class="header">
+      <span class="role-badge">Role: admin</span>
+      <button id="logout" type="button">Logout</button>
+    </div>
+    <h1>Welcome to the Admin Dashboard</h1>
+    <p id="greeting"></p>
+    <p>Admins can manage users, roles, and system settings.</p>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const session = requireRole("admin");
+    if (session) {
+      document.getElementById("greeting").textContent = "Hello, " + session.name + ".";
+    }
+    document.getElementById("logout").addEventListener("click", logout);
+  </script>
+</body>
+</html>
